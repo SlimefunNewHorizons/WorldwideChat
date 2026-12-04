@@ -22,8 +22,9 @@ jobs:
   verificar:
     uses: SlimefunNewHorizons/.github/.github/workflows/verificar.yml@main
     with:
+      java-version: '25'
       # Skip AWS Translate (needs credentials) and Docker-backed storage suites (require dev/setup-dev-env.sh)
-      maven-args: '-Dyamltranslator.skip=true -Dtest=!StorageMigrationTest,!JdbcStorageUtilsTest,!StorageRetentionTest'
+      maven-args: '-Dyamltranslator.skip=true -Dtest=!StorageMigrationTest,!JdbcStorageUtilsTest,!StorageRetentionTest,!StorageSyncTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false'
   seguridad:
     permissions:
       contents: read
